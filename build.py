@@ -14,8 +14,8 @@ import markdown
 
 ROOT = Path(__file__).parent
 OUT, STATIC = ROOT / "docs", ROOT / "static"
-SITE_NAME = "My Blog"
-TAGLINE = "Thoughts, notes and stories"
+SITE_NAME = "Kevin Benito"
+TAGLINE = "Faith, Python projects, and life at Swiss Villa"
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="en"><head>
@@ -24,7 +24,7 @@ TEMPLATE = """<!DOCTYPE html>
 </head><body>
 <header><a class="brand" href="{root}index.html">{site}</a><nav>{nav}</nav></header>
 <main>{body}</main>
-<footer>&copy; {year} {site}</footer>
+<footer><div>&copy; {year} {site}</div><div><a href="mailto:kevin@swissvillallc.com">kevin@swissvillallc.com</a> &middot; <a href="https://www.swissvillallc.com">swissvillallc.com</a></div></footer>
 </body></html>"""
 
 MD = lambda t: markdown.markdown(t, extensions=["extra", "sane_lists", "smarty"])
@@ -72,7 +72,7 @@ def main():
     items = "".join(
         f'<li><a class="title" href="posts/{p["slug"]}.html">{p["title"]}</a>'
         f'<span class="meta">{p["date"]:%B %d, %Y}</span><p>{p.get("summary","")}</p></li>' for p in posts)
-    write(OUT / "index.html", SITE_NAME, f'<h1>{SITE_NAME}</h1><p class="tag">{TAGLINE}</p><ul class="posts">{items}</ul>')
+    write(OUT / "index.html", SITE_NAME, f'<section class="hero"><h1>{SITE_NAME}</h1><p class="tag">{TAGLINE}</p><p class="hero-links"><a class="btn" href="about.html">About me</a><a class="btn ghost" href="https://www.swissvillallc.com">Swiss Villa LLC</a></p></section><h2 class="section">Latest posts</h2><ul class="posts">{items}</ul>')
 
     for p in pages:
         write(OUT / f'{p["slug"]}.html', f'{p["title"]} | {SITE_NAME}', MD(p["body"]))
