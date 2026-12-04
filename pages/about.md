@@ -17,7 +17,7 @@ I'm a Christian and a member of Lititz Dunkard Brethren church. I believe that G
 
 ## Tech
 
-I like programming in Python and building projects that make work more efficient. Small tools that save time are my favorite kind.
+I enjoy building systems that make work more efficient. Small tools that save time are my favorite kind.
 
 ## Say hello
 
