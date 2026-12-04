@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.7 Georgia,serif;color:#222;background:#fdfcfa}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto;padding:24px}
+.brand{font:700 1.3rem system-ui,sans-serif;color:#222;text-decoration:none}
+nav a{font:.95rem system-ui,sans-serif;color:#555;text-decoration:none;margin-left:18px}
+nav a:hover{color:#b45309}
+main{max-width:720px;margin:0 auto;padding:8px 24px 40px}
+h1{font:700 2rem/1.2 system-ui,sans-serif;margin-bottom:.2em}
+h2{font-family:system-ui,sans-serif}
+a{color:#b45309}
+.meta{display:block;font:.85rem system-ui,sans-serif;color:#777}
+.tag{color:#666;margin-top:0}
+.posts{list-style:none;padding:0}
+.posts li{padding:18px 0;border-bottom:1px solid #e7e5e4}
+.posts .title{font:600 1.3rem system-ui,sans-serif;text-decoration:none}
+.posts p{margin:.3em 0 0}
+blockquote{margin:1.2em 0;padding:.2em 1em;border-left:4px solid #b45309;color:#555}
+code{background:#f5f5f4;padding:2px 5px;border-radius:4px}
+img{max-width:100%}
+footer{text-align:center;color:#888;font:.85rem system-ui,sans-serif;padding:24px}
