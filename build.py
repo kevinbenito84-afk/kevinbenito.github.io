@@ -24,8 +24,8 @@ TEMPLATE = """<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><link rel="stylesheet" href="{root}style.css">
-</head><body>
-<header><a class="brand" href="{root}index.html"><span class="leaf">&#10086;</span> {site}</a><nav>{nav}</nav></header>
+</head><body class="{bodyclass}">
+<header><a class="brand" href="{root}index.html"><span class="leaf">&#9650;</span> {site}</a><nav>{nav}</nav></header>
 <main>{subnav}{body}</main>
 <footer>
 <div class="foot-brand">{site}</div>
@@ -87,10 +87,10 @@ def main():
             f'{" class=active" if p["slug"] == current else ""}>{p["label"]}</a>' for p in swiss)
         return f'<div class="subnav"><span class="subtitle">Swiss Villa</span>{links}</div>'
 
-    def write(path, title, body, root="", active="", sub=""):
+    def write(path, title, body, root="", active="", sub="", bodyclass=""):
         path.write_text(TEMPLATE.format(
             title=title, site=SITE_NAME, nav=nav(root, active), subnav=sub, body=body,
-            root=root, year=datetime.now().year, email=EMAIL, company=COMPANY_URL), encoding="utf-8")
+            root=root, year=datetime.now().year, email=EMAIL, company=COMPANY_URL, bodyclass=bodyclass), encoding="utf-8")
 
     for p in posts:
         body = (f'<article class="post"><h1>{p["title"]}</h1><p class="meta">{p["date"]:%B %d, %Y}</p>'
@@ -105,20 +105,28 @@ def main():
         write(OUT / f'{p["slug"]}.html', f'{p["title"]} | {SITE_NAME}',
               f'<div class="page">{MD(p["body"])}</div>', "", p["slug"])
 
-    items = "".join(
-        f'<li><a class="title" href="posts/{p["slug"]}.html">{p["title"]}</a>'
-        f'<span class="meta">{p["date"]:%B %d, %Y}</span><p>{p.get("summary", "")}</p></li>' for p in posts)
+    latest = posts[0] if posts else None
+    post_card = ""
+    if latest:
+        post_card = (f'<a class="latest" href="posts/{latest["slug"]}.html"><span class="label">Latest post</span>'
+                     f'<strong>{latest["title"]}</strong><span class="meta">{latest["date"]:%B %d, %Y}</span>'
+                     f'<span class="summary">{latest.get("summary", "")}</span></a>')
+    more = ""
+    if len(posts) > 1:
+        more = "".join(f'<a href="posts/{p["slug"]}.html">{p["title"]}</a>' for p in posts[1:4])
+        more = f'<div class="more-posts">More posts: {more}</div>'
     home = (
-        f'<section class="hero"><h1>{SITE_NAME}</h1><p class="tag">{TAGLINE}</p>'
+        f'<section class="hero"><div class="hero-text"><h1>{TAGLINE}</h1>'
         f'<blockquote class="verse">&ldquo;{VERSE_TEXT}&rdquo;<cite>{VERSE_REF}</cite></blockquote>'
         f'<p class="hero-links"><a class="btn" href="about.html">About me</a>'
-        f'<a class="btn ghost" href="swiss-villa/index.html">Swiss Villa &rarr;</a></p></section>'
+        f'<a class="btn ghost" href="swiss-villa/index.html">Swiss Villa &rarr;</a></p></div><div class="scene"></div></section>'
+        f'<div class="home-grid">'
         f'<a class="feature" href="swiss-villa/index.html"><span class="feature-ico">&#127806;</span>'
         f'<span><strong>From small family farms to your table</strong><br>'
-        f'Explore Swiss Villa: grass-fed dairy, farm eggs, natural meats, baked goods and more.</span>'
+        f'<span class="feature-sub">Explore Swiss Villa: grass-fed dairy, farm eggs, natural meats, baked goods and more.</span></span>'
         f'<span class="arrow">&rarr;</span></a>'
-        f'<h2 class="section">Latest posts</h2><ul class="posts">{items}</ul>')
-    write(OUT / "index.html", SITE_NAME, home, "", "blog")
+        f'{post_card}</div>{more}')
+    write(OUT / "index.html", SITE_NAME, home, "", "blog", bodyclass="home")
     print(f"Built {len(posts)} posts, {len(pages)} pages and {len(swiss)} Swiss Villa pages into {OUT}")
 
 if __name__ == "__main__":
