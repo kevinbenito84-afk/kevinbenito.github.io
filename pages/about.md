@@ -13,7 +13,7 @@ I'm the general manager at [Swiss Villa LLC](swiss-villa/index.html), a small, p
 
 ## Faith
 
-I'm a Christian and a member of a Dunkard Brethren church. I believe that God came to this world in the form of Jesus Christ, and that he died to save us. That belief is the foundation for everything else I do.
+I'm a Christian and a member of Lititz Dunkard Brethren church. I believe that God came to this world in the form of Jesus Christ, and that he died to save us. That belief is the foundation for everything else I do.
 
 ## Tech
 
